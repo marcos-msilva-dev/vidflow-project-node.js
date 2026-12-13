@@ -3,8 +3,11 @@ import axios from "axios";
 const containerVideos = document.querySelector(".videos__container");
 
 async function buscarEMostrarVideos() {
+  const urlVideo = import.meta.env.VITE_URL_VIDEOS 
   try {
-    const busca = await axios.get("http://localhost:3000/videos");
+    const busca = await axios.get(urlVideo);
+    console.log(busca.data);
+    console.log(urlVideo);
     const videos = await busca.data;
 
     videos.forEach((video) => {
